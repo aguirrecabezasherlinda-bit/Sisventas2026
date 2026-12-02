@@ -4,20 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - SIGI</title>
+    <title>Login - SISVENTAS</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <?php
-    /*if ($datosSistema['favicon'] != '') {
+    if (!empty($datosSistema['favicon'])) {
         $ruta_favicon = BASE_URL . '/images/' . $datosSistema['favicon'];
-    } else {*/
+    } else {
         $ruta_favicon = BASE_URL . '/img/favicon.ico';
-    /*}*/
+    }
+    $bgColor = !empty($datosSistema['color_correo']) ? $datosSistema['color_correo'] : '#f4f5f7';
+    if (!empty($datosSistema['logo'])) {
+        $ruta_logo = BASE_URL . '/images/' . $datosSistema['logo'];
+    } else {
+        $ruta_logo = BASE_URL . '/img/logo_completo.png';
+    }
     ?>
-    <link rel="icon" type="image/x-icon" href="<?= $ruta_favicon ?>">
+    <link rel="icon" type="image/x-icon" href="<?= htmlspecialchars($ruta_favicon) ?>">
     <style>
         body {
-
             min-height: 100vh;
         }
 
@@ -36,24 +41,13 @@
         }
     </style>
 </head>
-<?php
-//echo password_hash('',PASSWORD_DEFAULT);
 
-?>
-
-<body style="background-color: <?= $datosSistema['color_correo'] ?>;">
+<body style="background-color: <?= htmlspecialchars($bgColor) ?>;">
     <div class="container d-flex align-items-center justify-content-center login-container">
         <div class="col-md-6 col-lg-6">
             <div class="card p-4">
                 <div class="text-center">
-                    <?php
-                    if ($datosSistema['logo'] != '') {
-                        $ruta_logo = BASE_URL . '/images/' . $datosSistema['logo'];
-                    } else {
-                        $ruta_logo = BASE_URL . '/img/logo_completo.png';
-                    }
-                    ?>
-                    <img src="<?= $ruta_logo ?>" alt="Logo SIGI" class="logo">
+                    <img src="<?= htmlspecialchars($ruta_logo) ?>" alt="Logo SISVENTAS" class="logo">
                     <h4 class="mb-2">SISVENTAS</h4>
                     <p class="text-muted mb-4">Sistema de Ventas</p>
                 </div>
@@ -97,8 +91,11 @@
                     </div>
                     <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
                 </form>
-                <p class="mt-3 text-center">
+                <p class="mt-3 text-center mb-1">
                     <a href="<?= BASE_URL ?>/recuperar">¿Olvidaste tu contraseña?</a>
+                </p>
+                <p class="text-center mb-0">
+                    <a href="<?= BASE_URL ?>/tienda" class="text-muted">Volver a la tienda</a>
                 </p>
             </div>
         </div>
@@ -111,12 +108,9 @@
             const password = document.querySelector('#password');
             const icon = togglePassword.querySelector('i');
 
-            togglePassword.addEventListener('click', function(e) {
-                // toggle the type attribute
+            togglePassword.addEventListener('click', function() {
                 const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
                 password.setAttribute('type', type);
-
-                // toggle the eye icon
                 icon.classList.toggle('fa-eye');
                 icon.classList.toggle('fa-eye-slash');
             });

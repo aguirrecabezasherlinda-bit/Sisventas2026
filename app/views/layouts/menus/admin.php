@@ -3,7 +3,7 @@
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link" href="<?= BASE_URL ?>/tienda">
-                    <i class="mdi mdi-view-dashboard"></i> Vista de Tienda
+                    <i class="mdi mdi-store"></i> Vista de Tienda
                 </a>
             </li>
             <li class="nav-item">
@@ -22,19 +22,17 @@
                 </li>
 
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle arrow-none" href="#" id="nav-periodos" role="button"
+                    <a class="nav-link dropdown-toggle arrow-none" href="#" id="nav-gestion" role="button"
                         data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fa fa-cog"></i> Gestión de Admisión<div class="arrow-down"></div>
+                        <i class="fa fa-cog"></i> Gestión de Tienda<div class="arrow-down"></div>
                     </a>
-                    <div class="dropdown-menu" aria-labelledby="nav-periodos">
+                    <div class="dropdown-menu" aria-labelledby="nav-gestion">
                         <a href="<?= BASE_URL ?>/admin/usuarios" class="dropdown-item">Usuarios</a>
                         <a href="<?= BASE_URL ?>/admin/categorias" class="dropdown-item">Categorías</a>
                         <a href="<?= BASE_URL ?>/admin/productos" class="dropdown-item">Productos</a>
                     </div>
                 </li>
             <?php endif; ?>
-            <!-- Aquí va solo lo mínimo, o un mensaje, o nada -->
-            <!-- O simplemente no muestres nada más -->
         </ul>
     </div>
 </nav>

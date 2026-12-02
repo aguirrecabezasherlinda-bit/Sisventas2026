@@ -11,23 +11,29 @@ class HomeController extends Controller
     public function __construct()
     {
         parent::__construct();
-
     }
 
     public function index()
     {
         $db = (new Model())->getDB();
-        // 1. Periodo actual
-        /*$periodo = $db->query("SELECT nombre FROM sigi_periodo_academico ORDER BY fecha_inicio DESC LIMIT 1")
-            ->fetchColumn();
-        $docentes = $db->query("SELECT COUNT(*) FROM sigi_usuarios WHERE id_rol IN (SELECT id FROM sigi_roles WHERE nombre LIKE '%DOCENTE%')")->fetchColumn();
-*/
+
+        $categorias = $db->query("SELECT id, nombre, descripcion FROM categorias WHERE activo = 1 ORDER BY nombre ASC")
+            ->fetchAll(PDO::FETCH_ASSOC);
+
+        $productos = $db->query("SELECT p.*, c.nombre AS categoria_nombre
+                                 FROM productos p
+                                 INNER JOIN categorias c ON p.categoria_id = c.id
+                                 WHERE p.activo = 1 AND c.activo = 1
+                                 ORDER BY p.id DESC
+                                 LIMIT 12")
+            ->fetchAll(PDO::FETCH_ASSOC);
+
         $this->view('tienda/index', [
-            //'periodo'   => $periodo,
-            //'docentes'  => $docentes,
-            'isTienda'  => true,
-            'pageTitle' => 'Sistema de Tienda',
-            'module'    => 'tienda'
+            'isTienda'   => true,
+            'pageTitle'  => 'Sistema de Tienda',
+            'module'     => 'tienda',
+            'categorias' => $categorias,
+            'productos'  => $productos
         ]);
     }
 }

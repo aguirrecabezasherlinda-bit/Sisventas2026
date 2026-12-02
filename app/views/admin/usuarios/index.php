@@ -1,71 +1,42 @@
-<?php include __DIR__ . '/../../layouts/admin_header.php'; ?>
-
-<div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1><?= htmlspecialchars($pageTitle) ?></h1>
-        <a href="/admin/usuarios/nuevo" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Nuevo Usuario
-        </a>
-    </div>
-
-    <?php if (isset($usuarios) && count($usuarios) > 0): ?>
-    <div class="card">
-        <div class="card-body">
-            <table class="table table-striped table-hover">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Apellidos</th>
-                        <th>Email</th>
-                        <th>Teléfono</th>
-                        <th>Rol</th>
-                        <th>Activo</th>
-                        <th>Fecha Registro</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($usuarios as $usuario): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($usuario['id']) ?></td>
-                        <td><?= htmlspecialchars($usuario['nombre']) ?></td>
-                        <td><?= htmlspecialchars($usuario['apellidos']) ?></td>
-                        <td><?= htmlspecialchars($usuario['email']) ?></td>
-                        <td><?= htmlspecialchars($usuario['telefono']) ?></td>
-                        <td>
-                            <span class="badge bg-<?= $usuario['rol_nombre'] === 'admin' ? 'danger' : 'info' ?>">
-                                <?= htmlspecialchars($usuario['rol_nombre'] ?? 'Sin rol') ?>
-                            </span>
-                        </td>
-                        <td>
-                            <span class="badge bg-<?= $usuario['activo'] ? 'success' : 'secondary' ?>">
-                                <?= $usuario['activo'] ? 'Sí' : 'No' ?>
-                            </span>
-                        </td>
-                        <td><?= htmlspecialchars($usuario['fecha_registro']) ?></td>
-                        <td>
-                            <a href="/admin/usuarios/editar/<?= $usuario['id'] ?>" 
-                               class="btn btn-sm btn-warning" title="Editar">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="/admin/usuarios/eliminar/<?= $usuario['id'] ?>" 
-                               class="btn btn-sm btn-danger" title="Eliminar"
-                               onclick="return confirm('¿Estás seguro de eliminar este usuario?')">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <?php else: ?>
-    <div class="alert alert-info">
-        No hay usuarios registrados.
-    </div>
-    <?php endif; ?>
+<?php require __DIR__ . '/../../layouts/header.php'; ?>
+<div class="card p-2">
+  <h3>Lista de Usuarios</h3>
+  <br>
+  <a href="<?= BASE_URL ?>/admin/usuarios/nuevo" class="btn btn-outline-success col-2">Nuevo</a>
+  <table class="table-bordered m-3">
+    <thead>
+      <tr>
+        <th>Nro</th>
+        <th>Rol</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php
+      $contador = 0;
+      foreach ($usuarios as $usuario) {
+        $contador += 1;
+      ?>
+      <tr>
+        <td><?= $contador ?></td>
+        <td><?= htmlspecialchars($usuario['rol_nombre']) ?></td>
+        <td><?= htmlspecialchars($usuario['nombre']) ?></td>
+        <td><?= htmlspecialchars($usuario['apellidos']) ?></td>
+        <td><?= htmlspecialchars($usuario['email']) ?></td>
+        <td><?= htmlspecialchars($usuario['telefono'] ?? '-') ?></td>
+        <td><?= ($usuario['activo'] == 1) ? 'Activo' : 'Inactivo' ?></td>
+        <td class="p-2">
+          <a class="btn btn-outline-primary" title="Editar" href="<?= BASE_URL ?>/admin/usuarios/editar/<?= $usuario['id'] ?>"><i class="fa fa-edit"></i></a>
+          <a class="btn btn-outline-danger" title="Eliminar" href="<?= BASE_URL ?>/admin/usuarios/eliminar/<?= $usuario['id'] ?>" onclick="return confirm('¿Estas seguro de eliminar el usuario?');" data-sigi-confirm><i class="fa fa-trash"></i></a>
+        </td>
+      </tr>
+      <?php } ?>
+    </tbody>
+  </table>
 </div>
-
-<?php include __DIR__ . '/../../layouts/admin_footer.php'; ?>
+<?php require __DIR__ . '/../../layouts/footer.php'; ?>

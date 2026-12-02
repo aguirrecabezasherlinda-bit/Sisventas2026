@@ -1,96 +1,56 @@
 <?php
 namespace App\Models\Admin;
-
 use Core\Model;
+use PDO;
 
-class Usuarios extends Model
-{
-    protected $tabla = 'usuarios';
+class Usuarios extends Model{
+    protected $table = 'usuarios';
 
-    public function obtenerTodos()
-    {
-        $sql = "SELECT u.*, r.nombre AS rol_nombre 
-                FROM {$this->tabla} u 
-                LEFT JOIN roles r ON u.rol_id = r.id 
-                ORDER BY u.id DESC";
-        return $this->db->query($sql)->fetchAll();
+    public function registrar($data){
+        $sql = "INSERT INTO {$this->table} (rol_id, nombre, apellidos, email, password_hash, telefono) 
+        VALUES (:rol_id, :nombre, :apellidos, :email, :password_hash, :telefono)";
+        $params = [
+            ':rol_id' => $data['rol'],
+            ':nombre' => $data['nombre'],
+            ':apellidos' => $data['apellidos'],
+            ':email' => $data['email'],
+            ':password_hash' => password_hash($data['password'], PASSWORD_BCRYPT),
+            ':telefono' => $data['telefono']
+        ];
+        $preparado = self::$db->prepare($sql);
+        return $preparado->execute($params); 
     }
-
-    public function obtenerPorId($id)
-    {
-        $sql = "SELECT u.*, r.nombre AS rol_nombre 
-                FROM {$this->tabla} u 
-                LEFT JOIN roles r ON u.rol_id = r.id 
-                WHERE u.id = :id LIMIT 1";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetch();
+    public function buscar(){
+        $sql = "SELECT u.*, r.nombre AS rol_nombre FROM {$this->table} u INNER JOIN roles r ON u.rol_id = r.id";
+        $preparado = self::$db->prepare($sql);
+        $preparado->execute();
+        return $preparado->fetchAll(PDO::FETCH_ASSOC);
     }
-
-    public function obtenerRoles()
-    {
-        $sql = "SELECT * FROM roles ORDER BY id";
-        return $this->db->query($sql)->fetchAll();
+    public function ver($id){
+        $params = [':id' => $id];
+        $sql = "SELECT * FROM {$this->table} WHERE id=:id";
+        $preparado = self::$db->prepare($sql);
+        $preparado->execute($params);
+        return $preparado->fetch(PDO::FETCH_ASSOC);
     }
-
-    public function emailExiste($email)
-    {
-        $sql = "SELECT id FROM {$this->tabla} WHERE email = :email LIMIT 1";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':email', $email);
-        $stmt->execute();
-        return $stmt->fetch() !== false;
+    public function actualizar($data){
+        $params = [
+            ':rol_id' => $data['rol'],
+            ':nombre' => $data['nombre'],
+            ':apellidos' => $data['apellidos'],
+            ':email' => $data['email'],
+            ':telefono' => $data['telefono'],
+            ':activo' => $data['estado'],
+            ':id' => $data['id']
+        ];
+        $sql = "UPDATE {$this->table} SET rol_id=:rol_id, nombre=:nombre, apellidos=:apellidos, email=:email, telefono=:telefono, activo=:activo WHERE id=:id";
+        $preparado = self::$db->prepare($sql);
+        return $preparado->execute($params);
     }
-
-    public function emailExisteEnOtro($email, $id)
-    {
-        $sql = "SELECT id FROM {$this->tabla} WHERE email = :email AND id != :id LIMIT 1";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':email', $email);
-        $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetch() !== false;
-    }
-
-    public function crear($datos)
-    {
-        $sql = "INSERT INTO {$this->tabla} 
-                (rol_id, nombre, apellidos, email, password_hash, telefono, activo) 
-                VALUES (:rol_id, :nombre, :apellidos, :email, :password_hash, :telefono, :activo)";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':rol_id', $datos['rol_id'], \PDO::PARAM_INT);
-        $stmt->bindParam(':nombre', $datos['nombre']);
-        $stmt->bindParam(':apellidos', $datos['apellidos']);
-        $stmt->bindParam(':email', $datos['email']);
-        $stmt->bindParam(':password_hash', $datos['password_hash']);
-        $stmt->bindParam(':telefono', $datos['telefono']);
-        $stmt->bindParam(':activo', $datos['activo'], \PDO::PARAM_INT);
-        return $stmt->execute();
-    }
-
-    public function actualizar($id, $datos)
-    {
-        $campos = [];
-        $params = [];
-
-        foreach ($datos as $campo => $valor) {
-            $campos[] = "{$campo} = :{$campo}";
-            $params[":{$campo}"] = $valor;
-        }
-
-        $sql = "UPDATE {$this->tabla} SET " . implode(', ', $campos) . " WHERE id = :id";
-        $params[':id'] = $id;
-
-        $stmt = $this->db->prepare($sql);
-        return $stmt->execute($params);
-    }
-
-    public function eliminar($id)
-    {
-        $sql = "DELETE FROM {$this->tabla} WHERE id = :id";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
-        return $stmt->execute();
+    public function eliminar($id){
+        $sql = "DELETE FROM {$this->table} WHERE id=:id";
+        $params = [':id' => $id];
+        $preparado = self::$db->prepare($sql);
+        return $preparado->execute($params);
     }
 }

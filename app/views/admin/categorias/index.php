@@ -23,35 +23,41 @@
         </div>
     </div>
     <script>
+        function eliminarCategoria(id) {
+            if (confirm('¿Estás seguro de eliminar esta categoría?')) {
+                window.location.href = '<?= BASE_URL ?>/admin/categorias/eliminar/' + id;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function(){
-            const tablaCategoria = $('#tabla-categoria').DataTable({
+            $('#tabla-categoria').DataTable({
                 processing: true,
                 serverSide: true,
                 searching: false,
                 ajax: {
                     url: '<?= BASE_URL ?>/admin/categorias/datatable',
                     type: 'GET',
-                    data: function(d) {
-                        // Puedes agregar parámetros adicionales aquí si es necesario
+                    beforeSend: function(xhr) {
+                        xhr.setRequestHeader('X-SIGI-DT', '1');
                     }
                 },
                 columns: [
                     { data: null, render: function(data, type, row, meta){
-                        return meta.row + 1; // Números de fila
+                        return meta.row + 1 + meta.settings._iDisplayStart;
                     } },
-                    { data: 'nombre'},
-                    { data: 'descripcion'},
-                    { data: 'estado_text'},
-                    { 
-                        data: null, 
-                        orderable: false, 
+                    { data: 'nombre' },
+                    { data: 'descripcion' },
+                    { data: 'estado_text' },
+                    {
+                        data: null,
+                        orderable: false,
                         searchable: false,
                         render: function(data, type, row){
                             return `
                                 <a href="<?= BASE_URL ?>/admin/categorias/editar/${row.id}" class="btn btn-sm btn-primary">Editar</a>
                                 <button class="btn btn-sm btn-danger" onclick="eliminarCategoria(${row.id})">Eliminar</button>
                             `;
-                        } 
+                        }
                     }
                 ],
                 language: {

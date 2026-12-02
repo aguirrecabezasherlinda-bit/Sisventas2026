@@ -4,20 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - SIGI</title>
+  <title>Nueva contraseña - SISVENTAS</title>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <?php
-  if ($datosSistema['favicon'] != '') {
+  if (!empty($datosSistema['favicon'])) {
     $ruta_favicon = BASE_URL . '/images/' . $datosSistema['favicon'];
   } else {
     $ruta_favicon = BASE_URL . '/img/favicon.ico';
   }
+  $bgColor = !empty($datosSistema['color_correo']) ? $datosSistema['color_correo'] : '#062758';
+  if (!empty($datosSistema['logo'])) {
+    $ruta_logo = BASE_URL . '/images/' . $datosSistema['logo'];
+  } else {
+    $ruta_logo = BASE_URL . '/img/logo_completo.png';
+  }
   ?>
-  <link rel="icon" type="image/x-icon" href="<?= $ruta_favicon ?>">
+  <link rel="icon" type="image/x-icon" href="<?= htmlspecialchars($ruta_favicon) ?>">
   <style>
     body {
-
       min-height: 100vh;
     }
 
@@ -36,26 +41,15 @@
     }
   </style>
 </head>
-<?php
-//echo password_hash('',PASSWORD_DEFAULT);
 
-?>
-
-<body style="background-color: <?= $datosSistema['color_correo'] ?>;">
+<body style="background-color: <?= htmlspecialchars($bgColor) ?>;">
   <div class="container d-flex align-items-center justify-content-center login-container">
     <div class="col-md-6 col-lg-6">
       <div class="card p-4">
         <div class="text-center">
-          <?php
-          if ($datosSistema['logo'] != '') {
-            $ruta_logo = BASE_URL . '/images/' . $datosSistema['logo'];
-          } else {
-            $ruta_logo = BASE_URL . '/img/logo_completo.png';
-          }
-          ?>
-          <img src="<?= $ruta_logo ?>" alt="Logo SIGI" class="logo">
-          <h4 class="mb-2">SIGI</h4>
-          <p class="text-muted mb-4">Sistema Integrado de Gestión Institucional</p>
+          <img src="<?= htmlspecialchars($ruta_logo) ?>" alt="Logo SISVENTAS" class="logo">
+          <h4 class="mb-2">SISVENTAS</h4>
+          <p class="text-muted mb-4">Sistema de Ventas</p>
         </div>
         <?php if (!empty($_SESSION['flash_success'])): ?>
           <div class="alert alert-success alert-dismissible">
@@ -80,9 +74,9 @@
           <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
           <input type="hidden" name="data" value="<?= htmlspecialchars($data) ?>">
           <div class="form-group">
-            <label for="password">Contraseña</label>
+            <label for="password">Nueva Contraseña</label>
             <div class="input-group">
-              <input type="password" name="password" id="password" class="form-control" placeholder="Ingrese su nueva Contraseña" required>
+              <input type="password" name="password" id="password" class="form-control" minlength="6" placeholder="Ingrese su nueva contraseña" required>
               <div class="input-group-append">
                 <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
                   <i class="fas fa-eye"></i>
@@ -93,7 +87,7 @@
           <div class="form-group">
             <label for="password_confirm">Confirmar contraseña</label>
             <div class="input-group">
-              <input type="password" name="password_confirm" id="password_confirm" class="form-control" placeholder="Repita su contraseña" required>
+              <input type="password" name="password_confirm" id="password_confirm" class="form-control" minlength="6" placeholder="Repita su contraseña" required>
               <div class="input-group-append">
                 <span class="input-group-text" id="togglePasswordConfirm" style="cursor: pointer;">
                   <i class="fas fa-eye"></i>
@@ -110,7 +104,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // Function to setup toggle for a specific input and button
       function setupToggle(buttonId, inputId) {
         const button = document.querySelector('#' + buttonId);
         const input = document.querySelector('#' + inputId);

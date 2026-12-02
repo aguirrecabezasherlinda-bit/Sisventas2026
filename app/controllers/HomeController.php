@@ -5,11 +5,9 @@ use Core\Controller;
 
 class HomeController extends Controller
 {
-    
     public function index()
     {
-        // Por ejemplo muestra una vista simple
-        $this->view('tienda/index');
+        header('Location: ' . BASE_URL . '/tienda');
+        exit;
     }
-    
 }

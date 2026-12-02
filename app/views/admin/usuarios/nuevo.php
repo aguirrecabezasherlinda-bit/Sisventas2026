@@ -1,71 +1,44 @@
-formulario de registro de usuario
-<?php include __DIR__ . '/../../layouts/admin_header.php'; ?>
-
-<div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1><?= htmlspecialchars($pageTitle) ?></h1>
-        <a href="/admin/usuarios" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Volver
-        </a>
-    </div>
-
-    <?php if (isset($error)): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-    <?php endif; ?>
-
-    <div class="card">
-        <div class="card-body">
-            <form action="/admin/usuarios/guardar" method="POST">
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="nombre" class="form-label">Nombre *</label>
-                        <input type="text" class="form-control" id="nombre" name="nombre" 
-                               required maxlength="100">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="apellidos" class="form-label">Apellidos *</label>
-                        <input type="text" class="form-control" id="apellidos" name="apellidos" 
-                               required maxlength="100">
-                    </div>
+<?php require __DIR__ . '/../../layouts/header.php'; ?>
+<div class="card p-3">
+    <h3 class="card-header">Registrar Nuevo Usuario</h3>
+    <form action="<?= BASE_URL ?>/admin/usuarios/guardar" method="POST">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label for="rol">Rol:</label>
+                    <select class="form-control" name="rol" id="rol" required>
+                    <?php foreach ($roles as $rol): ?>
+                        <option value="<?= $rol['id'] ?>"><?= htmlspecialchars($rol['nombre']) ?></option>
+                    <?php endforeach; ?>
+                    </select>
                 </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">Email *</label>
-                        <input type="email" class="form-control" id="email" name="email" 
-                               required maxlength="150">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="telefono" class="form-label">Teléfono</label>
-                        <input type="tel" class="form-control" id="telefono" name="telefono" 
-                               maxlength="20">
-                    </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" class="form-control" name="nombre" id="nombre" maxlength="40" style="max-width: 500px;" required>
                 </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="password" class="form-label">Contraseña *</label>
-                        <input type="password" class="form-control" id="password" name="password" 
-                               required minlength="6">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="rol_id" class="form-label">Rol *</label>
-                        <select class="form-select" id="rol_id" name="rol_id" required>
-                            <?php foreach ($roles as $rol): ?>
-                            <option value="<?= $rol['id'] ?>">
-                                <?= htmlspecialchars($rol['nombre']) ?>
-                            </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" class="form-control" name="apellidos" id="apellidos" maxlength="80" style="max-width: 500px;" required>
                 </div>
-
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-save"></i> Guardar
-                </button>
-            </form>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control" name="email" id="email" maxlength="150" style="max-width: 500px;" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="text" class="form-control" name="telefono" id="telefono" maxlength="20" style="max-width: 300px;">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" class="form-control" name="password" id="password" minlength="6" style="max-width: 400px;" required>
+                </div>
+            </div>
         </div>
-    </div>
+        <div class="text-center mt-3">
+            <a class="btn btn-danger" href="<?= BASE_URL ?>/admin/usuarios"><i class="fas fa-times"></i> Cancelar</a>
+            <button class="btn btn-info" type="reset"><i class="fas fa-trash"></i> Limpiar</button>
+            <button class="btn btn-success" type="submit"><i class="fas fa-save"></i> Guardar</button>
+        </div>
+    </form>
 </div>
-
-<?php include __DIR__ . '/../../layouts/admin_footer.php'; ?>
+<?php require __DIR__ . '/../../layouts/footer.php'; ?>

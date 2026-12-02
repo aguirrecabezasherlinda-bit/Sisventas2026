@@ -48,9 +48,9 @@ endif;
       <header id="page-topbar">
         <div class="navbar-header">
           <div class="navbar-brand-box d-flex align-items-left">
-            <a href="<?= BASE_URL . '/' . $_SESSION['modulo_vista']; ?>" class="logo">
+            <a href="<?= BASE_URL . '/' . ($_SESSION['modulo_vista'] ?? 'admin'); ?>" class="logo">
              <?php
-              if ($_SESSION['logo'] != '') {
+              if (isset($_SESSION['logo']) && $_SESSION['logo'] != '') {
                 $ruta_logo = BASE_URL . '/images/' . $_SESSION['logo'];
               } else {
                 $ruta_logo = BASE_URL . '/img/logo_completo.png';
@@ -71,7 +71,7 @@ endif;
                 <img class="rounded-circle header-profile-user"
                   src="<?= BASE_URL ?>/img/user.png"
                   alt="Header Avatar">
-                <span class="d-none d-sm-inline-block ml-1"><?= $_SESSION['sigi_user_name'] ?? 'Usuario' ?></span>
+                <span class="d-none d-sm-inline-block ml-1"><?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?></span>
                 <i class="mdi mdi-chevron-down d-none d-sm-inline-block"></i>
               </button>
               <div class="dropdown-menu dropdown-menu-right">
@@ -80,7 +80,7 @@ endif;
                   <span>Mi perfil</span>
                 </a>
                 <a class="dropdown-item d-flex align-items-center justify-content-between"
-                  href="<?= BASE_URL ?>/resetPassword?data=<?= base64_encode($_SESSION['sigi_user_id']) ?>&back=<?= urlencode($_SERVER['REQUEST_URI']) ?>">
+                  href="<?= BASE_URL ?>/resetPassword?data=<?= base64_encode((string)($_SESSION['user_id'] ?? '')) ?>&back=<?= urlencode($_SERVER['REQUEST_URI']) ?>">
                   <span>Cambiar contraseña</span>
                 </a>
                 <a class="dropdown-item d-flex align-items-center justify-content-between text-danger"
@@ -111,14 +111,16 @@ endif;
 
           </div>
           <div class="d-flex align-items-center col-6">
-            <div class="input-group">
-              <input type="text" class="form-control" placeholder="Buscar...">
-              <div class="input-group-append">
-                <button class="btn btn-outline-info" type="button">
-                  <i class="mdi mdi-magnify"></i>
-                </button>
+            <form action="<?= BASE_URL ?>/tienda/productos" method="GET" class="w-100">
+              <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Buscar productos..." value="<?= htmlspecialchars($_GET['q'] ?? '') ?>">
+                <div class="input-group-append">
+                  <button class="btn btn-outline-info" type="submit">
+                    <i class="mdi mdi-magnify"></i>
+                  </button>
+                </div>
               </div>
-            </div>
+            </form>
           </div>
           <div class="d-flex align-items-center">
 
